@@ -1,0 +1,1 @@
+function e(){document.querySelector(`[data-chat]`)}export{e as bootChat};

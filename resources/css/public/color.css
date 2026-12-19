@@ -1,0 +1,317 @@
+/*
+ * Website color theme.
+ * The only file allowed to contain color values. Every other CSS file uses these variables.
+ * Layers: 1. palette (raw colors) -> 2. semantic tokens -> 3. component tokens.
+ * Components use semantic or component tokens, never the palette directly.
+ */
+
+:root {
+    color-scheme: dark;
+
+    /* ===== 1. Palette ===== */
+
+    /* Neutrals */
+    --palette-near-black: #0a0a0a;
+    --palette-dark-graphite: #111111;
+    --palette-charcoal: #171717;
+    --palette-charcoal-raised: #1c1c1c;
+    --palette-charcoal-elevated: #1f1f1f;
+    --palette-dark-gray: #27272a;
+    --palette-gray-700: #3f3f46;
+    --palette-gray-600: #52525b;
+    --palette-gray-500: #71717a;
+    --palette-gray-400: #8b8b94;
+    --palette-muted-gray: #a1a1aa;
+    --palette-gray-300: #d4d4d8;
+    --palette-soft-white: #f5f5f5;
+    --palette-black: #000000;
+    --palette-border-subtle: #1f1f22;
+
+    /* Accent */
+    --palette-electric-lime: #b8ff3d;
+    --palette-bright-lime: #c8ff66;
+    --palette-deep-lime: #a5eb2e;
+
+    /* Status */
+    --palette-green: #4ade80;
+    --palette-amber: #fbbf24;
+    --palette-red: #f87171;
+
+    /* ===== 2. Semantic tokens ===== */
+
+    /* Backgrounds and surfaces */
+    --color-bg: var(--palette-near-black);
+    --color-bg-alt: var(--palette-dark-graphite);
+    --color-surface: var(--palette-dark-graphite);
+    --color-card: var(--palette-charcoal);
+    --color-card-hover: var(--palette-charcoal-raised);
+    --color-elevated: var(--palette-charcoal-elevated);
+
+    /* Text: every token except disabled meets WCAG AA (4.5:1) on every background above */
+    --color-text: var(--palette-soft-white);
+    --color-text-secondary: var(--palette-muted-gray);
+    --color-text-tertiary: var(--palette-gray-400);
+    --color-text-disabled: var(--palette-gray-600);
+    --color-text-strong: var(--palette-soft-white);
+    --color-text-on-accent: var(--palette-near-black);
+    --color-heading: var(--palette-soft-white);
+
+    /* Borders */
+    --color-border: var(--palette-dark-gray);
+    --color-border-subtle: var(--palette-border-subtle);
+    --color-border-strong: var(--palette-gray-700);
+    --color-border-hover: var(--palette-gray-700);
+    --color-divider: var(--palette-dark-gray);
+
+    /* Accent */
+    --color-accent: var(--palette-electric-lime);
+    --color-accent-hover: var(--palette-bright-lime);
+    --color-accent-active: var(--palette-deep-lime);
+    --color-accent-soft: rgb(184 255 61 / 8%);
+    --color-accent-soft-hover: rgb(184 255 61 / 14%);
+    --color-accent-border: rgb(184 255 61 / 30%);
+    --color-accent-text: var(--palette-electric-lime);
+
+    /* Status */
+    --color-success: var(--palette-green);
+    --color-success-soft: rgb(74 222 128 / 10%);
+    --color-success-border: rgb(74 222 128 / 30%);
+
+    --color-warning: var(--palette-amber);
+    --color-warning-soft: rgb(251 191 36 / 10%);
+    --color-warning-border: rgb(251 191 36 / 30%);
+
+    --color-error: var(--palette-red);
+    --color-error-soft: rgb(248 113 113 / 10%);
+    --color-error-border: rgb(248 113 113 / 30%);
+
+    /* Interaction */
+    --color-link: var(--palette-soft-white);
+    --color-link-hover: var(--palette-electric-lime);
+    --color-link-underline: rgb(184 255 61 / 40%);
+    --color-focus-ring: rgb(184 255 61 / 70%);
+    --color-focus-ring-offset: var(--palette-near-black);
+    --color-selection-bg: rgb(184 255 61 / 25%);
+    --color-selection-text: var(--palette-soft-white);
+
+    /* Overlays */
+    --color-overlay: rgb(10 10 10 / 80%);
+    --color-overlay-light: rgb(10 10 10 / 55%);
+    --color-backdrop: rgb(0 0 0 / 60%);
+    --color-hover-tint: rgb(245 245 245 / 4%);
+    --color-active-tint: rgb(245 245 245 / 8%);
+
+    /* ===== 3. Component tokens ===== */
+
+    /* Header and navigation */
+    --color-header-bg: rgb(10 10 10 / 85%);
+    --color-header-border: var(--color-border-subtle);
+    --color-nav-link: var(--color-text-secondary);
+    --color-nav-link-hover: var(--color-text);
+    --color-nav-link-active: var(--color-accent);
+    --color-mobile-menu-bg: var(--color-surface);
+
+    /* Buttons: primary */
+    --color-btn-primary-bg: var(--color-accent);
+    --color-btn-primary-bg-hover: var(--color-accent-hover);
+    --color-btn-primary-bg-active: var(--color-accent-active);
+    --color-btn-primary-text: var(--color-text-on-accent);
+
+    /* Buttons: secondary (outlined) */
+    --color-btn-secondary-bg: transparent;
+    --color-btn-secondary-bg-hover: var(--color-hover-tint);
+    --color-btn-secondary-border: var(--color-border-strong);
+    --color-btn-secondary-border-hover: var(--color-text-secondary);
+    --color-btn-secondary-text: var(--color-text);
+
+    /* Buttons: ghost */
+    --color-btn-ghost-bg-hover: var(--color-hover-tint);
+    --color-btn-ghost-text: var(--color-text-secondary);
+    --color-btn-ghost-text-hover: var(--color-text);
+
+    /* Buttons: disabled */
+    --color-btn-disabled-bg: var(--palette-charcoal-elevated);
+    --color-btn-disabled-text: var(--color-text-disabled);
+
+    /* Cards */
+    --color-card-bg: var(--color-card);
+    --color-card-bg-hover: var(--color-card-hover);
+    --color-card-border: var(--color-border);
+    --color-card-border-hover: var(--color-border-hover);
+    --color-card-border-featured: var(--color-accent-border);
+
+    /* Forms */
+    --color-input-bg: var(--palette-dark-graphite);
+    --color-input-bg-focus: var(--palette-charcoal);
+    --color-input-border: var(--color-border);
+    --color-input-border-hover: var(--color-border-strong);
+    --color-input-border-focus: var(--color-accent);
+    --color-input-border-error: var(--color-error);
+    --color-input-text: var(--color-text);
+    --color-input-placeholder: var(--color-text-tertiary);
+    --color-label: var(--color-text-secondary);
+    --color-help-text: var(--color-text-tertiary);
+    --color-checkbox-checked: var(--color-accent);
+
+    /* Badges, tags and tech pills */
+    --color-badge-bg: var(--palette-charcoal-elevated);
+    --color-badge-border: var(--color-border);
+    --color-badge-text: var(--color-text-secondary);
+    --color-badge-accent-bg: var(--color-accent-soft);
+    --color-badge-accent-border: var(--color-accent-border);
+    --color-badge-accent-text: var(--color-accent);
+
+    /* Section labels and technical metadata (numbered sections, mono text) */
+    --color-section-number: var(--color-accent);
+    --color-eyebrow: var(--color-text-tertiary);
+    --color-metadata: var(--color-text-tertiary);
+
+    /* Code and terminal snippets */
+    --color-code-bg: var(--palette-dark-graphite);
+    --color-code-border: var(--color-border);
+    --color-code-text: var(--palette-gray-300);
+    --color-code-inline-bg: var(--palette-charcoal-elevated);
+    --color-code-comment: var(--palette-gray-500);
+    --color-code-keyword: var(--palette-electric-lime);
+    --color-code-string: var(--palette-green);
+    --color-code-number: var(--palette-amber);
+
+    /* System and architecture diagrams */
+    --color-diagram-node-bg: var(--color-card);
+    --color-diagram-node-border: var(--color-border-strong);
+    --color-diagram-node-active-border: var(--color-accent);
+    --color-diagram-line: var(--palette-gray-700);
+    --color-diagram-line-active: var(--color-accent);
+    --color-diagram-label: var(--color-text-secondary);
+
+    /* Experience timeline */
+    --color-timeline-line: var(--color-border-strong);
+    --color-timeline-line-current: var(--color-accent-border);
+    --color-timeline-dot-bg: var(--color-bg-alt);
+    --color-timeline-dot-border: var(--color-border-strong);
+    --color-timeline-dot-current: var(--color-accent);
+
+    /* Hero satellite globe (WebGL reads these at runtime, alpha sets strength) */
+    --color-globe-atmosphere: rgb(120 180 255 / 70%);
+    --color-globe-halo: rgb(184 255 61 / 32%);
+    --color-globe-city-lights: rgb(255 200 120);
+    --color-globe-specular: rgb(205 228 255 / 50%);
+    --color-globe-route: rgb(184 255 61 / 90%);
+    --color-globe-route-glow: rgb(184 255 61 / 22%);
+    --color-globe-label-shadow: rgb(0 0 0 / 85%);
+    /* Floating info panels over photos */
+    --color-floating-panel-bg: var(--color-overlay);
+    --color-floating-panel-border: var(--color-border-strong);
+
+    /* Engineering decision cards */
+    --color-decision-problem: var(--color-error);
+    --color-decision-decision: var(--color-accent);
+    --color-decision-tradeoff: var(--color-warning);
+    --color-decision-result: var(--color-success);
+
+    /* AI project consultant panel */
+    --color-chat-bg: var(--color-surface);
+    --color-chat-border: var(--color-border);
+    --color-chat-bubble-ai-bg: var(--color-card);
+    --color-chat-bubble-ai-text: var(--color-text);
+    --color-chat-bubble-user-bg: var(--color-accent-soft);
+    --color-chat-bubble-user-border: var(--color-accent-border);
+    --color-chat-bubble-user-text: var(--color-text);
+    --color-chat-typing-dot: var(--color-text-tertiary);
+    --color-chat-launcher-bg: var(--color-accent);
+    --color-chat-launcher-icon: var(--color-text-on-accent);
+
+    /* Package documentation */
+    --color-docs-toc-bg: var(--color-surface);
+    --color-docs-code-bar-bg: var(--color-elevated);
+    --color-docs-toc-link: var(--color-text-secondary);
+    --color-docs-toc-link-hover: var(--color-text);
+    --color-docs-toc-link-active: var(--color-accent);
+    --color-docs-table-head-bg: var(--color-elevated);
+    --color-docs-quote-border: var(--color-border-strong);
+    --color-docs-alert-note-bg: var(--color-card);
+    --color-docs-alert-note-border: var(--color-border-strong);
+    --color-docs-alert-note-title: var(--color-text);
+    --color-docs-alert-important-bg: var(--color-accent-soft);
+    --color-docs-alert-important-border: var(--color-accent-border);
+    --color-docs-alert-important-title: var(--color-accent);
+    --color-docs-alert-warning-bg: var(--color-warning-soft);
+    --color-docs-alert-warning-border: var(--color-warning-border);
+    --color-docs-alert-warning-title: var(--color-warning);
+    --color-docs-alert-caution-bg: var(--color-error-soft);
+    --color-docs-alert-caution-border: var(--color-error-border);
+    --color-docs-alert-caution-title: var(--color-error);
+
+    /* Package comparison */
+    --color-comparison-yes: var(--color-success);
+    --color-comparison-partial: var(--color-warning);
+    --color-comparison-no: var(--color-text-tertiary);
+    --color-comparison-head-bg: var(--color-elevated);
+    --color-comparison-row-bg: var(--color-card);
+    --color-comparison-highlight-bg: var(--color-accent-soft);
+    --color-comparison-highlight-text: var(--color-accent);
+
+    /* Project images */
+    --color-project-image-bg: var(--color-bg-alt);
+
+    /* Local landing page */
+    --color-local-facts-bg: var(--color-elevated);
+    --color-local-facts-border: var(--color-accent-border);
+
+    /* Alerts and toasts */
+    --color-alert-success-bg: var(--color-success-soft);
+    --color-alert-success-border: var(--color-success-border);
+    --color-alert-success-text: var(--color-success);
+    --color-alert-warning-bg: var(--color-warning-soft);
+    --color-alert-warning-border: var(--color-warning-border);
+    --color-alert-warning-text: var(--color-warning);
+    --color-alert-error-bg: var(--color-error-soft);
+    --color-alert-error-border: var(--color-error-border);
+    --color-alert-error-text: var(--color-error);
+
+    /* Loading skeleton */
+    --color-skeleton-base: var(--palette-charcoal);
+    --color-skeleton-shine: var(--palette-charcoal-elevated);
+
+    /* Scrollbar */
+    --color-scrollbar-track: var(--palette-near-black);
+    --color-scrollbar-thumb: var(--palette-dark-gray);
+    --color-scrollbar-thumb-hover: var(--palette-gray-700);
+
+    /* Footer */
+    --color-footer-bg: var(--palette-near-black);
+    --color-footer-border: var(--color-border-subtle);
+    --color-footer-text: var(--color-text-tertiary);
+    --color-footer-link-hover: var(--color-text);
+
+    /* ===== Shadows ===== */
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
+    --shadow-lg: 0 16px 48px rgb(0 0 0 / 55%);
+    --shadow-focus: 0 0 0 2px var(--color-focus-ring-offset), 0 0 0 4px var(--color-focus-ring);
+    --shadow-accent-ring: 0 0 0 1px var(--color-accent-border);
+
+    /* Hero horizon */
+    --color-hero-glow: rgb(184 255 61 / 42%);
+    --color-hero-glow-soft: rgb(184 255 61 / 14%);
+    --color-hero-glow-mist: rgb(184 255 61 / 6%);
+    --color-nav-shell: rgb(10 10 10 / 55%);
+    --color-btn-light-bg: var(--palette-soft-white);
+    --color-btn-light-text: var(--palette-near-black);
+    --color-btn-light-bg-hover: var(--palette-gray-300);
+    --color-btn-outline-border: rgb(245 245 245 / 28%);
+    --color-btn-outline-text: var(--palette-soft-white);
+    --color-btn-outline-hover: rgb(245 245 245 / 6%);
+
+    /* ===== Gradients and patterns (keep subtle) ===== */
+    --gradient-surface: linear-gradient(180deg, var(--palette-charcoal) 0%, var(--palette-dark-graphite) 100%);
+    --gradient-fade-bottom: linear-gradient(180deg, transparent 0%, var(--palette-near-black) 100%);
+    --gradient-fade-top: linear-gradient(0deg, transparent 0%, var(--palette-near-black) 100%);
+    --gradient-accent-spotlight: radial-gradient(circle at 50% 0%, rgb(184 255 61 / 6%) 0%, transparent 60%);
+    --gradient-hero-horizon: radial-gradient(ellipse 70% 42% at 50% 92%, var(--color-hero-glow) 0%, var(--color-hero-glow-soft) 30%, transparent 70%);
+    --gradient-hero-mist: radial-gradient(ellipse 48% 40% at 50% 58%, var(--color-hero-glow-mist) 0%, transparent 72%);
+    --gradient-skeleton: linear-gradient(90deg, var(--color-skeleton-base) 0%, var(--color-skeleton-shine) 50%, var(--color-skeleton-base) 100%);
+    --mask-fade-bottom: linear-gradient(180deg, var(--palette-black) 70%, transparent 98%);
+    --color-grid-line: rgb(245 245 245 / 4%);
+    --color-grid-dot: rgb(245 245 245 / 8%);
+}

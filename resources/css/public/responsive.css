@@ -1,0 +1,395 @@
+@media (max-width: 1023px) {
+    .site-header {
+        top: 1.5rem;
+        margin-top: 1.5rem;
+        padding: 0 1rem 0.5rem;
+    }
+
+    .nav-shell {
+        border-radius: 1.25rem;
+    }
+
+    .nav-panel {
+        max-height: calc(100dvh - 5rem);
+        overflow-y: auto;
+    }
+
+    .tutorial-toc {
+        position: sticky;
+        top: 6.5rem;
+        z-index: 20;
+        padding: 0.75rem 1rem;
+    }
+
+    .tutorial-toc-ready .tutorial-toc-toggle {
+        display: flex;
+    }
+
+    .tutorial-toc-ready .tutorial-toc-heading {
+        display: none;
+    }
+
+    .tutorial-toc-ready:not(.is-open) .tutorial-toc-panel {
+        display: none;
+    }
+
+    .tutorial-toc-ready.is-open .tutorial-toc-panel {
+        max-height: calc(100dvh - 12rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .tutorial-section {
+        scroll-margin-top: 13.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .banner {
+        height: calc(100dvh - 8rem);
+        min-height: 36rem;
+    }
+
+    .banner-stage {
+        padding: 2rem 1.5rem 0;
+    }
+
+    .banner-copy {
+        width: min(44rem, calc(100% - 2rem));
+        gap: 1.25rem;
+        padding-inline: 0;
+    }
+
+    .banner-actions,
+    .blog-missing-actions {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+    }
+
+    .blog-index,
+    .writing-list,
+    .blog-related-list,
+    .tutorial-index,
+    .tutorial-features,
+    .tutorial-problems,
+    .architecture-index,
+    .architecture-home-grid,
+    .cycle-hex-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .cycle-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .cycle-step:not(:last-child)::after {
+        display: none;
+    }
+
+    .cycle-layer-2,
+    .cycle-layer-3,
+    .cycle-layer-4 {
+        margin-inline: 1rem;
+    }
+
+    .cycle-layer-3,
+    .cycle-layer-4 {
+        margin-inline: 2rem;
+    }
+
+    .cycle-layer-4 {
+        margin-inline: 3rem;
+    }
+
+    .blog-card-featured {
+        grid-column: 1 / -1;
+    }
+
+    .banner-actions .btn,
+    .blog-missing-actions .btn {
+        width: auto;
+    }
+
+    .banner-lead {
+        font-size: 0.8125rem;
+        max-width: 32rem;
+    }
+
+    .banner-title {
+        line-height: 1.14;
+    }
+
+    .banner-hand {
+        width: 54%;
+        height: 78%;
+    }
+
+    .banner-hand-robot {
+        left: 0;
+    }
+
+    .banner-hand-human {
+        right: 0;
+    }
+
+    .banner-title {
+        letter-spacing: -0.04em;
+    }
+
+    .project-grid,
+    .package-grid,
+    .industry-grid,
+    .approach-list,
+    .engage-grid,
+    .service-list,
+    .role-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .proof-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 2rem;
+    }
+
+    .banner-lead {
+        max-width: 44rem;
+        font-size: 0.875rem;
+    }
+
+    .page-section {
+        padding: 5rem 0;
+    }
+
+    .blog-page {
+        padding: 4rem 0 6rem;
+    }
+
+    .site-footer {
+        padding: 5rem 0 6rem;
+    }
+
+    .site-footer-cta {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+    }
+
+    .site-footer-cta .btn {
+        width: auto;
+    }
+
+    .site-footer-channels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .site-footer-meta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .banner {
+        height: calc(100dvh - 8.5rem);
+        min-height: 40rem;
+    }
+
+    .banner-stage {
+        padding: 2.5rem 2rem 0;
+    }
+
+    .banner-copy {
+        width: min(44rem, calc(100% - 4rem));
+        gap: 1.5rem;
+    }
+
+    .banner-lead {
+        font-size: 0.875rem;
+    }
+
+    .banner-hand {
+        width: 52%;
+        height: 84%;
+    }
+
+    .banner-hand-robot {
+        left: -1rem;
+    }
+
+    .banner-hand-human {
+        right: -1rem;
+    }
+
+    .site-footer {
+        padding: 6rem 0 6rem;
+    }
+
+    .site-footer-panel {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: start;
+        gap: 4rem;
+    }
+
+    .site-footer-shell {
+        gap: 3rem;
+    }
+
+    .section-heading {
+        font-size: clamp(1.875rem, 2.4vw, 2.75rem);
+    }
+
+    .service-list,
+    .role-list {
+        gap: 1.25rem;
+    }
+
+    .service-row,
+    .role-card {
+        padding: 1.75rem;
+    }
+
+    .blog-show {
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+        align-items: start;
+        gap: 3rem;
+    }
+
+    .blog-related {
+        position: sticky;
+        top: 8rem;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .blog-related .section-heading {
+        font-size: 1.5rem;
+    }
+
+    .blog-show .blog-related-list {
+        grid-template-columns: 1fr;
+    }
+
+    .tutorial-show {
+        grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+        align-items: start;
+        gap: 2.5rem;
+    }
+
+    .tutorial-toc {
+        position: sticky;
+        top: 8rem;
+        max-height: calc(100dvh - 10rem);
+        overflow-y: auto;
+        padding: 1.25rem;
+    }
+
+    .tutorial-toc-toggle {
+        display: none;
+    }
+
+    .tutorial-toc-panel,
+    .tutorial-toc-ready:not(.is-open) .tutorial-toc-panel {
+        display: flex;
+    }
+
+    .tutorial-toc-list {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .site-header {
+        top: 2.5rem;
+        margin-top: 2.5rem;
+        padding-inline: clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .banner-hand {
+        width: 50%;
+        height: 88%;
+    }
+
+    .banner-hand-robot {
+        left: -1.5rem;
+    }
+
+    .banner-hand-human {
+        right: -1.5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .package-grid,
+    .industry-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .architecture-home-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .cycle-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cycle-hex-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cycle-diagram-hex .cycle-hex-row:first-child {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .proof-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    .approach-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .page-section {
+        padding: 6rem 0;
+    }
+
+}
+
+@media (min-width: 1536px) {
+    .section-intro {
+        max-width: min(52rem, 100%);
+        margin-bottom: 2.5rem;
+    }
+
+    .project-card,
+    .package-card,
+    .approach-step,
+    .engage-panel {
+        padding: 1.75rem;
+    }
+
+    .site-footer-panel {
+        gap: 5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

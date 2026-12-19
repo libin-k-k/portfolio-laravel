@@ -1,0 +1,86 @@
+1. MVC Architecture
+
+Model – View – Controller.
+
+Laravel-oda default architectural pattern.
+- Model: Database interaction
+- View: UI rendering
+- Controller: Request handling
+Beginner → Intermediate
+
+
+2. Service Layer Architecture
+
+Business logic separate service classes-la maintain pannuvom.
+
+Example:
+- BookingService
+- PaymentService
+- HotelService
+Intermediate
+
+
+3. Repository Pattern
+
+Database access logic-a separate repositories-la maintain pannuvom.
+
+Example:
+- UserRepository
+- BookingRepository
+- HotelRepository
+Intermediate
+
+4. Clean Architecture
+
+Business logic framework and database dependencies-la irunthu independent-ah irukkum.
+
+Main layers:
+- Entities
+- Use Cases
+- Interface Adapters
+- Frameworks & Drivers
+Advanced
+
+
+5. Hexagonal Architecture
+
+Ports & Adapters pattern.
+
+External systems (MySQL, Redis, Razorpay, APIs) business logic-kulla direct dependency create pannaama adapters use pannuvom.
+Advanced
+
+
+6. Domain-Driven Design (DDD)
+
+Application-a business domains based-ah divide pannuvom.
+
+Example:
+- Booking Domain
+- Inventory Domain
+- Payment Domain
+- Customer Domain
+Advanced
+
+
+7. Modular Monolith Architecture
+
+Single Laravel application. But internally independent modules.
+
+Example:
+- Booking Module
+- Hotel Module
+- Finance Module
+- User Module
+Advanced
+
+
+8. Microservices Architecture
+
+Application-a multiple independent services-ah split pannuvom.
+
+Example:
+- Laravel Booking Service
+- Laravel Payment Service
+- Node.js Notification Service
+- Python Analytics Service
+Expert level complexity
