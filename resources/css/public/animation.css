@@ -40,10 +40,29 @@
     }
 }
 
+@keyframes skills-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 0.375rem));
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .banner-glow,
     .banner-mist {
         animation: glow-pulse 2.8s ease-in-out infinite alternate;
+    }
+
+    .skills-marquee-track {
+        animation: skills-marquee 28s linear infinite;
+    }
+
+    .skills-marquee:hover .skills-marquee-track,
+    .skills-marquee:focus-within .skills-marquee-track {
+        animation-play-state: paused;
     }
 
     @media (min-width: 768px) {
@@ -54,5 +73,17 @@
         .banner-hand-human {
             animation: hand-drift-right 4.2s ease-in-out infinite alternate;
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .skills-list[aria-hidden="true"] {
+        display: none;
     }
 }

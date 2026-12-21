@@ -19,11 +19,20 @@
 
         <div class="skills-block" data-animate="fade">
             <p class="section-eyebrow">Technical skills</p>
-            <ul class="skills-list">
-                @foreach ($skills as $skill)
-                    <li>{{ $skill }}</li>
-                @endforeach
-            </ul>
+            <div class="skills-marquee">
+                <div class="skills-marquee-track">
+                    <ul class="skills-list">
+                        @foreach ($skills as $skill)
+                            <li>{{ $skill }}</li>
+                        @endforeach
+                    </ul>
+                    <ul class="skills-list" aria-hidden="true">
+                        @foreach ($skills as $skill)
+                            <li>{{ $skill }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 </section>

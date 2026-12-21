@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about financial services software on Laravel: Razorpay payment flows, REST API cleanup, and MySQL indexing for banking-related operations.',
     'primary_phrase' => 'Financial services software',
     'service_label' => 'Financial services operations',
-    'service_url' => '/#industries',
+    'service_url' => '/work',
     'related_slugs' => [
         'payments-and-integrations',
         'laravel-product-backends',

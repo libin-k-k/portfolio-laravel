@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about CRM and ERP development, admin panels, and management tools on Laravel, with records, permissions, and reports operators can use.',
     'primary_phrase' => 'CRM and ERP admin panels',
     'service_label' => 'CRM, ERP, and admin panels',
-    'service_url' => '/#industries',
+    'service_url' => '/industries/crm-erp',
     'related_slugs' => [
         'hospital-real-estate-software',
         'laravel-architecture-foundations',

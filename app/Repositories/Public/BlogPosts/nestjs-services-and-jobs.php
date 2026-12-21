@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K builds NestJS services and jobs beside Laravel products, with Redis, BullMQ, clear worker contracts, and Docker-friendly service layouts.',
     'primary_phrase' => 'NestJS services and jobs',
     'service_label' => 'NestJS services and jobs',
-    'service_url' => '/#services',
+    'service_url' => '/services/nestjs',
     'related_slugs' => [
         'laravel-product-backends',
         'laravel-architecture-foundations',

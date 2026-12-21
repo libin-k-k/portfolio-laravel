@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about cab booking backends on Laravel: trip status, business rules, and REST APIs for web and mobile clients on current Safix contract work.',
     'primary_phrase' => 'cab booking backend',
     'service_label' => 'Cab booking and mobility',
-    'service_url' => '/#industries',
+    'service_url' => '/industries/travel-booking',
     'related_slugs' => [
         'travel-booking-software',
         'laravel-product-backends',

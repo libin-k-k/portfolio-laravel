@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K wires Razorpay, Twilio, FCM, Pusher, and product AI with verification, retries, and audit-friendly logs on Laravel backends.',
     'primary_phrase' => 'Payments and integrations',
     'service_label' => 'Payments and integrations',
-    'service_url' => '/#services',
+    'service_url' => '/services/laravel',
     'related_slugs' => [
         'financial-services-software',
         'laravel-product-backends',

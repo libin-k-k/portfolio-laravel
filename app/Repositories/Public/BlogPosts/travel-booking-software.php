@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about travel booking software, DMC operations, and ticket workflows, with Laravel backends, APIs, and reporting that stay tied to real booking state.',
     'primary_phrase' => 'Travel booking software',
     'service_label' => 'DMC, travel, and ticket booking',
-    'service_url' => '/#industries',
+    'service_url' => '/industries/travel-booking',
     'related_slugs' => [
         'cab-booking-backend',
         'laravel-product-backends',

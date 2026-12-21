@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about e-commerce and vendor marketplace backends: catalog, vendor orders, payouts, and Laravel API boundaries for multi-vendor products.',
     'primary_phrase' => 'e-commerce and vendor marketplace',
     'service_label' => 'E-commerce and vendor marketplaces',
-    'service_url' => '/#industries',
+    'service_url' => '/industries/ecommerce',
     'related_slugs' => [
         'payments-and-integrations',
         'multi-tenant-saas',

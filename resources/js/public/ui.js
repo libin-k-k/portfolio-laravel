@@ -52,6 +52,136 @@ export function registerUi(alpine) {
         },
     }));
 
+    alpine.data('customDropdown', (options, selected, searchable, compact) => ({
+        options,
+        value: selected,
+        searchable,
+        compact,
+        open: false,
+        ready: false,
+        query: '',
+        activeIndex: 0,
+        init() {
+            this.ready = true;
+            this.activeIndex = Math.max(0, this.filteredOptions().findIndex((option) => option.value === this.value));
+
+            if (this.$refs.native) {
+                this.$refs.native.tabIndex = -1;
+                this.$refs.native.setAttribute('aria-hidden', 'true');
+            }
+
+            this.$watch('query', () => {
+                this.activeIndex = 0;
+            });
+        },
+        filteredOptions() {
+            const query = this.query.trim().toLowerCase().replace(/^\+/, '');
+
+            if (! this.searchable || query === '') {
+                return this.options;
+            }
+
+            return this.options.filter((option) => option.search.includes(query) || option.search.replace(/\+/g, '').includes(query));
+        },
+        selectedOption() {
+            return this.options.find((option) => option.value === this.value) ?? this.options[0] ?? null;
+        },
+        selectedLabel() {
+            const option = this.selectedOption();
+
+            if (! option) {
+                return '';
+            }
+
+            return this.compact ? option.short : option.label;
+        },
+        toggle() {
+            if (this.open) {
+                this.close();
+
+                return;
+            }
+
+            this.openList(0);
+        },
+        openList(direction) {
+            this.open = true;
+            this.query = '';
+            const selectedIndex = this.filteredOptions().findIndex((option) => option.value === this.value);
+            this.activeIndex = Math.max(0, selectedIndex);
+
+            if (direction < 0 && selectedIndex <= 0) {
+                this.activeIndex = Math.max(0, this.filteredOptions().length - 1);
+            }
+
+            this.$nextTick(() => {
+                if (this.searchable && this.$refs.search) {
+                    this.$refs.search.focus();
+                } else if (this.$refs.list) {
+                    this.$refs.list.focus();
+                }
+
+                this.scrollActiveIntoView();
+            });
+        },
+        close(restoreFocus = false) {
+            if (! this.open) {
+                return;
+            }
+
+            this.open = false;
+            this.query = '';
+
+            if (restoreFocus && this.$refs.trigger) {
+                this.$refs.trigger.focus();
+            }
+        },
+        choose(value) {
+            this.value = value;
+
+            if (this.$refs.native) {
+                this.$refs.native.value = value;
+                this.$refs.native.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            this.open = false;
+            this.query = '';
+            this.$refs.trigger?.focus();
+        },
+        chooseActive() {
+            const option = this.filteredOptions()[this.activeIndex];
+
+            if (option) {
+                this.choose(option.value);
+            }
+        },
+        move(direction) {
+            const count = this.filteredOptions().length;
+
+            if (count === 0) {
+                return;
+            }
+
+            this.activeIndex = (this.activeIndex + direction + count) % count;
+            this.$nextTick(() => this.scrollActiveIntoView());
+        },
+        moveToEdge(edge) {
+            const count = this.filteredOptions().length;
+            this.activeIndex = edge === 'start' ? 0 : Math.max(0, count - 1);
+            this.$nextTick(() => this.scrollActiveIntoView());
+        },
+        scrollActiveIntoView() {
+            const option = this.filteredOptions()[this.activeIndex];
+
+            if (! option || ! this.$refs.list) {
+                return;
+            }
+
+            const element = this.$refs.list.querySelector(`[id$="-option-${option.value}"]`);
+            element?.scrollIntoView({ block: 'nearest' });
+        },
+    }));
+
     alpine.data('copySnippet', () => ({
         status: 'idle',
         timer: null,

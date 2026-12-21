@@ -11,13 +11,13 @@ class PageRepository
     {
         return [
             'name' => (string) config('portfolio.name'),
-            'headline' => 'Backend Engineer | PHP | Laravel | NestJS | System Design',
+            'headline' => 'Full Stack Engineer | PHP | Laravel | NestJS | React | Vue | Flutter',
             'location' => (string) config('portfolio.location'),
             'email' => (string) config('portfolio.email'),
             'phone' => (string) config('portfolio.phone'),
             'github' => (string) config('portfolio.github'),
             'linkedin' => (string) config('portfolio.linkedin'),
-            'summary' => 'Backend-focused software engineer with nearly 4 years building SaaS apps, REST APIs, and business-critical Laravel systems. I work on multi-tenant architecture, auth, third-party integrations, payments, and MySQL optimization. I also ship NestJS services, Redis and BullMQ jobs, and AI-integrated backends.',
+            'summary' => 'Software engineer with 4 years building SaaS apps, REST APIs, web applications, and business systems. Skills include PHP, Laravel, NestJS, React.js, Vue.js, JavaScript, HTML, CSS, Tailwind CSS, AWS, and Docker. Freelance projects also include Flutter mobile apps and are delivered with a separate freelance team.',
         ];
     }
 
@@ -26,17 +26,16 @@ class PageRepository
      */
     public function navigation(string $currentPath = '/'): array
     {
-        $tutorialPaths = ['/tutorials', '/permission', '/modular', '/api-starter', '/oneauth'];
+        $tutorialPaths = ['/tutorials', '/permission', '/modular', '/api-starter', '/oneauth', '/razorpay-laravel', '/twilio-otp-laravel', '/mysql-query-optimization'];
         $links = [
-            ['label' => 'Services', 'url' => '/#services'],
-            ['label' => 'Industries', 'url' => '/#industries'],
-            ['label' => 'Work', 'url' => '/#work'],
+            ['label' => 'About', 'url' => '/about'],
+            ['label' => 'Services', 'url' => '/services'],
+            ['label' => 'Industries', 'url' => '/industries'],
+            ['label' => 'Work', 'url' => '/work'],
             ['label' => 'Architecture', 'url' => '/architecture'],
             ['label' => 'Blog', 'url' => '/blog'],
             ['label' => 'Tutorials', 'url' => '/tutorials'],
-            ['label' => 'Experience', 'url' => '/#experience'],
-            ['label' => 'Engage', 'url' => '/#engage'],
-            ['label' => 'Contact', 'url' => '/#contact'],
+            ['label' => 'Contact', 'url' => '/contact'],
         ];
 
         return [
@@ -48,13 +47,15 @@ class PageRepository
                     $link['current'] = $currentPath === $link['url']
                         || ($link['url'] === '/blog' && str_starts_with($currentPath, '/blog'))
                         || ($link['url'] === '/architecture' && str_starts_with($currentPath, '/architecture'))
-                        || ($link['url'] === '/tutorials' && in_array($currentPath, $tutorialPaths, true));
+                        || ($link['url'] === '/tutorials' && in_array($currentPath, $tutorialPaths, true))
+                        || ($link['url'] === '/services' && str_starts_with($currentPath, '/services'))
+                        || ($link['url'] === '/industries' && str_starts_with($currentPath, '/industries'));
 
                     return $link;
                 },
                 $links,
             ),
-            'cta' => ['label' => 'Get in touch', 'url' => '/#contact'],
+            'cta' => ['label' => 'Get in touch', 'url' => '/contact'],
         ];
     }
 
@@ -67,9 +68,9 @@ class PageRepository
             'eyebrow' => 'Senior Laravel backend engineer',
             'heading_line_1' => 'Backend systems for products that cannot afford vague ownership',
             'heading_line_2' => '',
-            'lead' => 'Libin K K designs and ships Laravel and NestJS backends for booking, SaaS, payments, and operations software. One senior engineer. Clear scope. Remote for employers and for clients in Australia and Europe.',
+            'lead' => 'Libin K K builds backend systems for employers, with 4 years across Laravel, PHP, NestJS, SaaS, and booking software. Freelance projects cover web applications, websites, and Flutter mobile apps across technology stacks, delivered with a separate freelance team in an agency-style workflow.',
             'primary' => ['label' => 'Review selected work', 'url' => '/#work'],
-            'secondary' => ['label' => 'Discuss a project', 'url' => '/#contact'],
+            'secondary' => ['label' => 'Discuss a project', 'url' => '/contact'],
             'visual' => [
                 'label' => 'Human judgment meeting engineered systems',
                 'robot' => [
@@ -95,13 +96,13 @@ class PageRepository
             'items' => [
                 [
                     'label' => 'Experience',
-                    'value' => 'Nearly 4 years',
-                    'detail' => 'Laravel products, APIs, and production fixes',
+                    'value' => '4 years',
+                    'detail' => 'Web applications, APIs, and production work',
                 ],
                 [
-                    'label' => 'Core stack',
-                    'value' => 'Laravel + NestJS',
-                    'detail' => 'PHP first, TypeScript services when the job needs them',
+                    'label' => 'Skills',
+                    'value' => 'Web and mobile',
+                    'detail' => 'PHP, Laravel, NestJS, React, Vue, Flutter, AWS, Docker',
                 ],
                 [
                     'label' => 'Focus',
@@ -125,8 +126,8 @@ class PageRepository
         return [
             'id' => 'services',
             'eyebrow' => 'Services',
-            'heading' => 'Backend work with clear boundaries',
-            'intro' => 'I take ownership of the data model, APIs, jobs, and integrations so product teams can ship without guessing where the system ends.',
+            'heading' => 'Freelance web, backend, and mobile development',
+            'intro' => 'Freelance projects can use Laravel, NestJS, React.js, Vue.js, PHP, JavaScript, or Flutter. A separate freelance team delivers them with an agency-style workflow, and other technology stacks can be discussed from the brief.',
             'items' => [
                 [
                     'number' => '01',
@@ -140,6 +141,8 @@ class PageRepository
                     ],
                     'blog_path' => '/blog/laravel-product-backends',
                     'blog_label' => 'Read the Laravel product backend notes',
+                    'page_path' => '/services/laravel',
+                    'page_label' => 'Laravel backend development',
                 ],
                 [
                     'number' => '02',
@@ -153,9 +156,37 @@ class PageRepository
                     ],
                     'blog_path' => '/blog/nestjs-services-and-jobs',
                     'blog_label' => 'Read the NestJS services notes',
+                    'page_path' => '/services/nestjs',
+                    'page_label' => 'NestJS backend development',
                 ],
                 [
                     'number' => '03',
+                    'title' => 'Full stack web development',
+                    'summary' => 'Websites, web applications, and admin panels built across the frontend and backend, using the stack the project needs.',
+                    'points' => [
+                        'React.js and Vue.js interfaces',
+                        'JavaScript, HTML, CSS, and Tailwind CSS',
+                        'PHP and Laravel application logic',
+                        'Docker and AWS for deployment',
+                    ],
+                    'page_path' => '/services/full-stack',
+                    'page_label' => 'Full stack web development',
+                ],
+                [
+                    'number' => '04',
+                    'title' => 'Flutter mobile app development',
+                    'summary' => 'Flutter mobile apps for Android and iOS, connected to a new or existing backend API.',
+                    'points' => [
+                        'Customer and staff mobile applications',
+                        'Login, profiles, and role-based screens',
+                        'API integration with Laravel, NestJS, or an existing backend',
+                        'Web admin panels for managing app data',
+                    ],
+                    'page_path' => '/services/flutter',
+                    'page_label' => 'Flutter mobile app development',
+                ],
+                [
+                    'number' => '05',
                     'title' => 'Payments and integrations',
                     'summary' => 'Third-party systems wired with verification, retries, and audit-friendly logs.',
                     'points' => [
@@ -168,7 +199,7 @@ class PageRepository
                     'blog_label' => 'Read the payments and integrations notes',
                 ],
                 [
-                    'number' => '04',
+                    'number' => '06',
                     'title' => 'Architecture and package foundations',
                     'summary' => 'Reusable Laravel foundations so new modules do not restart from a blank app every time.',
                     'points' => [
@@ -200,6 +231,8 @@ class PageRepository
                     'summary' => 'Booking workflows, customer operations, and reporting backends for travel products.',
                     'blog_path' => '/blog/travel-booking-software',
                     'blog_label' => 'Read the travel booking notes',
+                    'page_path' => '/industries/travel-booking',
+                    'page_label' => 'Travel booking software',
                 ],
                 [
                     'title' => 'Cab booking and mobility',
@@ -212,6 +245,8 @@ class PageRepository
                     'summary' => 'Shared applications with safe tenancy, RBAC, subscriptions, and API keys across organizations.',
                     'blog_path' => '/blog/multi-tenant-saas',
                     'blog_label' => 'Read the multi-tenant SaaS notes',
+                    'page_path' => '/mysql-saas-architecture',
+                    'page_label' => 'SaaS and multi-tenant architecture',
                 ],
                 [
                     'title' => 'Financial services operations',
@@ -224,18 +259,24 @@ class PageRepository
                     'summary' => 'Admin panels and management backends for operational data, staff flows, and client records.',
                     'blog_path' => '/blog/hospital-real-estate-software',
                     'blog_label' => 'Read the hospital and real estate notes',
+                    'page_path' => '/industries/hospital-real-estate',
+                    'page_label' => 'Hospital and real estate software',
                 ],
                 [
                     'title' => 'E-commerce and vendor marketplaces',
                     'summary' => 'Catalog, vendor, and payout-oriented backend modules with clear API boundaries.',
                     'blog_path' => '/blog/ecommerce-vendor-marketplace',
                     'blog_label' => 'Read the marketplace notes',
+                    'page_path' => '/industries/ecommerce',
+                    'page_label' => 'E-commerce and vendor marketplace',
                 ],
                 [
                     'title' => 'CRM, ERP, and admin panels',
                     'summary' => 'Management tools for staff workflows, records, permissions, and the reports operators actually use.',
                     'blog_path' => '/blog/crm-erp-admin-panels',
                     'blog_label' => 'Read the CRM and ERP notes',
+                    'page_path' => '/industries/crm-erp',
+                    'page_label' => 'CRM and ERP development',
                 ],
             ],
         ];
@@ -285,7 +326,7 @@ class PageRepository
             'id' => 'engage',
             'eyebrow' => 'Engagement',
             'heading' => 'Two ways to work with Libin K K',
-            'intro' => 'Employers hire for senior backend ownership. Clients hire for a direct freelance build. Both paths use the same contact line.',
+            'intro' => 'Employers hire for senior backend or full stack roles. Freelance clients bring web and mobile projects that a separate freelance team delivers with an agency-style workflow.',
             'paths' => [
                 [
                     'title' => 'Employment',
@@ -296,18 +337,19 @@ class PageRepository
                         'Booking and operations platforms',
                         'NestJS service work when the architecture needs it',
                     ],
-                    'cta' => ['label' => 'Talk about a role', 'url' => '/#contact'],
+                    'cta' => ['label' => 'Talk about a role', 'url' => '/contact?intent=employment'],
                 ],
                 [
                     'title' => 'Freelance',
                     'role' => 'Australia first, Europe second',
-                    'summary' => 'Direct engagement with one senior engineer for a scoped backend, integration, or architecture piece.',
+                    'summary' => 'Freelance projects for websites, web applications, backend systems, and Flutter mobile apps, across the technology stack the project needs.',
                     'points' => [
-                        'English delivery from Kochi, India',
-                        'Clear written scope before build starts',
-                        'Laravel lead offer, NestJS as the second stack',
+                        'Separate freelance team, with delivery run like an agency',
+                        'PHP, Laravel, NestJS, React.js, Vue.js, JavaScript, HTML, CSS, and Tailwind CSS',
+                        'Flutter mobile apps, with AWS and Docker where deployment needs them',
+                        'Clear written scope before the build starts',
                     ],
-                    'cta' => ['label' => 'Start a freelance brief', 'url' => '/#contact'],
+                    'cta' => ['label' => 'Start a freelance brief', 'url' => '/contact?intent=freelance'],
                 ],
             ],
         ];
@@ -528,18 +570,22 @@ class PageRepository
             'PHP',
             'Laravel',
             'NestJS',
+            'React.js',
+            'Vue.js',
+            'JavaScript',
+            'HTML',
+            'CSS',
+            'Tailwind CSS',
+            'Flutter',
+            'AWS',
+            'Docker',
             'TypeScript',
             'MySQL',
             'Redis',
             'Multi-tenant SaaS',
             'RBAC',
             'BullMQ',
-            'Docker',
-            'AWS',
-            'Vue.js',
-            'React.js',
             'Inertia.js',
-            'Tailwind CSS',
             'PHPUnit',
             'OpenAI',
             'Anthropic Claude',

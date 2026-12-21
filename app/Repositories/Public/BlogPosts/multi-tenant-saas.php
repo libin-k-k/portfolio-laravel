@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about multi-tenant SaaS backends on Laravel: organization isolation, RBAC, subscriptions, API keys, and MySQL care for shared products.',
     'primary_phrase' => 'Multi-tenant SaaS',
     'service_label' => 'Multi-tenant SaaS',
-    'service_url' => '/#industries',
+    'service_url' => '/mysql-saas-architecture',
     'related_slugs' => [
         'laravel-product-backends',
         'laravel-architecture-foundations',

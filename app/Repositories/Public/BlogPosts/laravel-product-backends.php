@@ -11,7 +11,7 @@ return [
     'seo_description' => 'How Libin K K builds Laravel product backends for SaaS and operations software, with tenancy, REST APIs, MySQL care, and production debugging that starts at the root.',
     'primary_phrase' => 'Laravel product backends',
     'service_label' => 'Laravel product backends',
-    'service_url' => '/#services',
+    'service_url' => '/services/laravel',
     'related_slugs' => [
         'multi-tenant-saas',
         'laravel-architecture-foundations',
@@ -24,7 +24,7 @@ return [
         ],
         [
             'type' => 'p',
-            'text' => 'I have spent nearly 4 years on Laravel and PHP, with NestJS when a service boundary needs TypeScript. The products have been SaaS apps, booking systems, REST APIs for web and mobile, and business operations tools. The pattern is the same even when the industry changes. If the backend is vague, every later feature costs more than it should.',
+            'text' => 'I have spent 4 years on Laravel and PHP, with NestJS when a service boundary needs TypeScript. The products have been SaaS apps, booking systems, REST APIs for web and mobile, and business operations tools. The pattern is the same even when the industry changes. If the backend is vague, every later feature costs more than it should.',
         ],
         [
             'type' => 'h2',
@@ -101,7 +101,7 @@ return [
         ],
         [
             'type' => 'p',
-            'text' => 'Employers hiring a senior backend engineer usually want someone who can own this layer without a tour of every ticket. Freelance clients in Australia and Europe usually want a direct engagement with one engineer who can write the scope in English and then build it. Both paths use the same standard. Clear boundaries. Readable code. A backend the next person can follow.',
+            'text' => 'Employers hiring a senior backend engineer usually want someone who can own this layer without a tour of every ticket. Freelance clients in Australia and Europe can bring a Laravel project to the freelance team, which writes the scope in English and delivers it with an agency-style workflow. Both paths use the same standard. Clear boundaries. Readable code. A backend the next person can follow.',
         ],
         [
             'type' => 'p',

@@ -17,7 +17,7 @@
                     Based in {{ $profile['location'] }}. Remote work for employers and for clients in Australia and Europe.
                 </p>
                 <div class="site-footer-cta">
-                    <x-public::button href="mailto:{{ $profile['email'] }}" variant="accent">
+                    <x-public::button href="/contact" variant="accent">
                         Get in touch
                         <x-public::icon name="arrow-right" class="icon-inline" />
                     </x-public::button>
@@ -88,6 +88,14 @@
         <div class="site-footer-meta">
             <p class="site-footer-brand">
                 {{ $profile['name'] }}
+                <a class="site-footer-blog" href="/about">About</a>
+                <a class="site-footer-blog" href="/freelance-developer-in-kanyakumari">Freelance developer in Kanyakumari</a>
+                <a class="site-footer-blog" href="/freelance-developer-in-thiruvananthapuram">Freelance developer in Thiruvananthapuram</a>
+                <a class="site-footer-blog" href="/freelance-developer-in-kochi">Freelance developer in Kochi</a>
+                <a class="site-footer-blog" href="/industries">Industries</a>
+                <a class="site-footer-blog" href="/faq">FAQ</a>
+                <a class="site-footer-blog" href="/contact">Contact</a>
+                <a class="site-footer-blog" href="/work">Selected work</a>
                 <a class="site-footer-blog" href="/blog">Backend notes</a>
                 <a class="site-footer-blog" href="/architecture">Architecture</a>
                 <a class="site-footer-blog" href="/tutorials">Package tutorials</a>

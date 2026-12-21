@@ -45,7 +45,7 @@ class PageService
             'profile' => $profile,
             'seo' => [
                 'title' => $this->seo->trimText('Senior Laravel Backend Engineer | Libin K K'),
-                'description' => $this->seo->trimText('Libin K K is a senior Laravel backend engineer with nearly 4 years on SaaS, multi-tenant systems, booking platforms, NestJS services, and MySQL optimization. Hire for roles or freelance builds in Australia and Europe.'),
+                'description' => $this->seo->trimText('Libin K K has 4 years of experience with Laravel, PHP, NestJS, React.js, and Vue.js. Freelance work covers web applications and Flutter mobile apps, delivered with a freelance team.'),
                 'canonical' => $this->seo->canonical('/'),
                 'robots' => 'index, follow',
                 'og_type' => 'website',
@@ -60,6 +60,16 @@ class PageService
                             'url' => $origin,
                             'email' => $profile['email'],
                             'telephone' => $profile['phone'],
+                            'image' => $origin.'/images/about/libin.webp',
+                            'birthPlace' => [
+                                '@type' => 'Place',
+                                'name' => 'Kanyakumari, Tamil Nadu, India',
+                            ],
+                            'knowsLanguage' => [
+                                ['@type' => 'Language', 'name' => 'Tamil'],
+                                ['@type' => 'Language', 'name' => 'Malayalam'],
+                                ['@type' => 'Language', 'name' => 'English'],
+                            ],
                             'address' => [
                                 '@type' => 'PostalAddress',
                                 'addressLocality' => 'Kochi',

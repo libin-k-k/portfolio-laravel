@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Libin K K writes about hospital and real estate software: clinic admin, property records, staff workflows, and Laravel management backends for operators.',
     'primary_phrase' => 'Hospital and real estate software',
     'service_label' => 'Hospital and real estate systems',
-    'service_url' => '/#industries',
+    'service_url' => '/industries/hospital-real-estate',
     'related_slugs' => [
         'crm-erp-admin-panels',
         'laravel-product-backends',

@@ -89,6 +89,7 @@ class BlogRepository
             'hospital-real-estate-software.php',
             'ecommerce-vendor-marketplace.php',
             'crm-erp-admin-panels.php',
+            'laravel-job-queue-scheduler.php',
         ];
     }
 }

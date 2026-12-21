@@ -85,6 +85,9 @@ class TutorialRepository
             'modular.php',
             'api-starter.php',
             'oneauth.php',
+            'razorpay-laravel.php',
+            'twilio-otp-laravel.php',
+            'mysql-query-optimization.php',
         ];
     }
 }

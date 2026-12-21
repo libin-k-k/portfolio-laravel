@@ -20,6 +20,12 @@
                                 <li>{{ $point }}</li>
                             @endforeach
                         </ul>
+                        @if (! empty($item['page_path']))
+                            <a class="blog-card-link" href="{{ $item['page_path'] }}">
+                                {{ $item['page_label'] }}
+                                <x-public::icon name="arrow-right" class="icon-inline" />
+                            </a>
+                        @endif
                         @if (! empty($item['blog_path']))
                             <a class="blog-card-link" href="{{ $item['blog_path'] }}">
                                 {{ $item['blog_label'] }}

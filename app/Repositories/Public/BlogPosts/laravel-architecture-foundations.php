@@ -11,7 +11,7 @@ return [
     'seo_description' => 'Notes from Libin K K on Laravel architecture foundations: tenant-scoped RBAC, modular apps, API contracts, and Session, Sanctum, and JWT auth packages.',
     'primary_phrase' => 'Laravel architecture foundations',
     'service_label' => 'Architecture and package foundations',
-    'service_url' => '/#services',
+    'service_url' => '/architecture',
     'related_slugs' => [
         'laravel-product-backends',
         'multi-tenant-saas',

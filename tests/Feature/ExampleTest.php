@@ -16,7 +16,7 @@ class ExampleTest extends TestCase
         $response->assertSee('https://www.libinkk.in', false);
         $response->assertSee('Discuss a project', false);
         $response->assertSee('Get in touch', false);
-        $response->assertSee('nearly 4 years', false);
+        $response->assertSee('4 years', false);
         $response->assertSee('Safix', false);
         $response->assertSee('TraceSync AI', false);
         $response->assertSee('TalkNest', false);
