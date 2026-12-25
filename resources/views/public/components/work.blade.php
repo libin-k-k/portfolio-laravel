@@ -13,7 +13,11 @@
                 <article class="project-card" data-animate-item>
                     <div class="project-head">
                         <p class="project-type">{{ $project['type'] }}</p>
-                        @if ($project['url'])
+                        @if (! empty($project['path']))
+                            <a class="project-name" href="{{ $project['path'] }}">
+                                {{ $project['name'] }}
+                            </a>
+                        @elseif ($project['url'])
                             <a class="project-name" href="{{ $project['url'] }}" rel="noopener noreferrer" target="_blank">
                                 {{ $project['name'] }}
                             </a>

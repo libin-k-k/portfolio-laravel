@@ -28,6 +28,7 @@ return [
             'heading' => 'Laravel depth, with NestJS where a service needs it',
             'paragraphs' => [
                 'Laravel and PHP carry most of the product backends I have shipped. On TraceSync AI, the Laravel control plane holds tenants, auth, projects, API keys, permissions, and subscriptions. A NestJS ingestion service takes events through Redis and BullMQ.',
+                'PayFlow is the payment version of that split. Laravel owns the ledger, refunds, and settlements in MySQL. Go handles provider routing, webhook retries, and risk scoring. A timeout is recorded as UNKNOWN, then inquired. The project is a simulation with fake providers.',
                 'That split is useful when a hiring team has a Laravel product and a worker that should not block the request. I can keep the boundary clear and write down which system owns the tenant and the billing record.',
             ],
             'items' => [],
@@ -45,6 +46,7 @@ return [
         ['label' => 'About Libin K K', 'url' => '/about'],
         ['label' => 'Senior full stack engineer', 'url' => '/senior-full-stack-engineer'],
         ['label' => 'SaaS and multi-tenant architecture', 'url' => '/mysql-saas-architecture'],
+        ['label' => 'PayFlow payment gateway architecture', 'url' => '/work/payflow'],
         ['label' => 'Selected backend work', 'url' => '/work'],
         ['label' => 'Talk about a role', 'url' => '/contact?intent=employment'],
     ],

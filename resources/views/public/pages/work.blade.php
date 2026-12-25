@@ -21,7 +21,11 @@
                         <article class="case-study" data-animate="fade">
                             <div class="case-study-head">
                                 <p class="project-type">{{ $project['type'] }}</p>
-                                @if ($project['url'])
+                                @if (! empty($project['case_study_path']))
+                                    <h2 class="blog-h2">
+                                        <a class="blog-inline-link" href="{{ $project['case_study_path'] }}">{{ $project['name'] }}</a>
+                                    </h2>
+                                @elseif ($project['url'])
                                     <h2 class="blog-h2">
                                         <a class="blog-inline-link" href="{{ $project['url'] }}" rel="noopener noreferrer" target="_blank">{{ $project['name'] }}</a>
                                     </h2>

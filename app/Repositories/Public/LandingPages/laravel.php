@@ -30,6 +30,7 @@ return [
             'heading' => 'Proof from products already built',
             'paragraphs' => [
                 'TraceSync AI has a Laravel control plane for tenants, authentication, projects, API keys, permissions, and subscriptions. TalkNest uses Laravel for real-time messaging, privacy settings, and Razorpay plans.',
+                'PayFlow keeps the financial core in Laravel: merchants, payments, refunds, ledger postings, and settlements. Go sits beside it for routing and webhooks. The write-up is the PayFlow payment gateway architecture case study.',
                 'Company work includes financial services management software with Razorpay and SQL performance work, and travel operations management software for DMC booking and customer workflows.',
             ],
             'items' => [],
@@ -50,6 +51,7 @@ return [
         ['label' => 'NestJS backend development', 'url' => '/services/nestjs'],
         ['label' => 'SaaS and multi-tenant architecture', 'url' => '/mysql-saas-architecture'],
         ['label' => 'Travel booking software', 'url' => '/industries/travel-booking'],
+        ['label' => 'PayFlow payment gateway architecture', 'url' => '/work/payflow'],
         ['label' => 'Laravel product backend notes', 'url' => '/blog/laravel-product-backends'],
         ['label' => 'Start a freelance brief', 'url' => '/contact?intent=freelance'],
     ],

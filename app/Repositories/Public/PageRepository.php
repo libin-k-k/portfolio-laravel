@@ -46,6 +46,7 @@ class PageRepository
                 function (array $link) use ($currentPath, $tutorialPaths): array {
                     $link['current'] = $currentPath === $link['url']
                         || ($link['url'] === '/blog' && str_starts_with($currentPath, '/blog'))
+                        || ($link['url'] === '/work' && str_starts_with($currentPath, '/work'))
                         || ($link['url'] === '/architecture' && str_starts_with($currentPath, '/architecture'))
                         || ($link['url'] === '/tutorials' && in_array($currentPath, $tutorialPaths, true))
                         || ($link['url'] === '/services' && str_starts_with($currentPath, '/services'))
@@ -416,8 +417,21 @@ class PageRepository
             'id' => 'work',
             'eyebrow' => 'Selected work',
             'heading' => 'Systems that show how the stack is used',
-            'intro' => 'Public builds and company systems across observability, real-time SaaS, finance, and travel operations.',
+            'intro' => 'Public builds and company systems across payment orchestration, observability, real-time SaaS, finance, and travel operations.',
             'projects' => [
+                [
+                    'name' => 'PayFlow',
+                    'type' => 'Payment orchestration simulation',
+                    'stack' => 'Laravel 13, Go 1.27, React 19, MySQL 8.4, Redis 7',
+                    'path' => '/work/payflow',
+                    'url' => 'https://github.com/libin-k-k/PayFlow',
+                    'summary' => 'Personal payment gateway simulation that keeps the ledger in Laravel and MySQL, and puts routing, webhooks, and risk in Go.',
+                    'points' => [
+                        'Laravel owns merchants, payments, refunds, ledger postings, settlements, and the transactional outbox.',
+                        'Go services handle provider routing, HMAC webhook delivery, and explainable risk scoring.',
+                        'Simulated providers only. Timeout moves a payment to UNKNOWN and starts status inquiry.',
+                    ],
+                ],
                 [
                     'name' => 'TraceSync AI',
                     'type' => 'Observability platform',

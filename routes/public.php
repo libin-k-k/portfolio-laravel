@@ -3,6 +3,7 @@
 use App\Http\Controllers\Public\AboutController;
 use App\Http\Controllers\Public\ArchitectureController;
 use App\Http\Controllers\Public\BlogController;
+use App\Http\Controllers\Public\CaseStudyController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\FaqController;
 use App\Http\Controllers\Public\HomeController;
@@ -34,6 +35,9 @@ Route::get('/industries/{slug}', [IndustryController::class, 'show'])
     ->name('public.industries.show');
 Route::get('/mysql-saas-architecture', SaasArchitectureController::class)->name('public.mysql-saas-architecture');
 Route::get('/work', WorkController::class)->name('public.work');
+Route::get('/work/{slug}', [CaseStudyController::class, 'show'])
+    ->where('slug', 'payflow')
+    ->name('public.work.show');
 Route::get('/faq', FaqController::class)->name('public.faq');
 Route::get('/freelance-developer-in-{location}', [LocationController::class, 'show'])
     ->where('location', 'kanyakumari|thiruvananthapuram|kochi')

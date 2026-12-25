@@ -6,11 +6,25 @@ return [
     'breadcrumb' => 'Selected work',
     'eyebrow' => 'Selected work',
     'heading' => 'Laravel and NestJS case studies from backend work',
-    'intro' => 'These Laravel and NestJS case studies show how I use the stack on observability, messaging SaaS, financial services, and travel operations. Each one names the problem the backend had to hold, the architecture, and the stack.',
+    'intro' => 'These Laravel and NestJS case studies show how I use the stack on payment orchestration, observability, messaging SaaS, financial services, and travel operations. Each one names the problem the backend had to hold, the architecture, and the stack.',
     'seo_title' => 'Selected Backend Work | Libin K K',
-    'seo_description' => 'Laravel and NestJS case studies from Libin K K: TraceSync AI, TalkNest, financial services software, and travel operations for DMC booking. See the stack and backend design.',
+    'seo_description' => 'Laravel and NestJS case studies from Libin K K: PayFlow, TraceSync AI, TalkNest, financial services software, and travel operations. See the stack and backend design.',
     'primary_phrase' => 'Laravel and NestJS case studies',
     'projects' => [
+        [
+            'name' => 'PayFlow',
+            'type' => 'Payment orchestration simulation',
+            'stack' => 'Laravel 13, Go 1.27, React 19, MySQL 8.4, Redis 7',
+            'url' => 'https://github.com/libin-k-k/PayFlow',
+            'case_study_path' => '/work/payflow',
+            'problem' => 'A payment simulation has to survive client retries, provider timeouts, and duplicate webhooks without treating Redis as the ledger.',
+            'architecture' => 'Laravel owns merchants, payments, refunds, ledger postings, settlements, and the transactional outbox. Go services handle provider routing, HMAC webhook delivery, and risk scoring. React panels call only the Laravel API.',
+            'outcome' => 'Financial writes stay in MySQL. A provider timeout becomes UNKNOWN and starts inquiry. The simulated providers never move real money.',
+            'links' => [
+                ['label' => 'PayFlow payment gateway architecture', 'url' => '/work/payflow'],
+                ['label' => 'Payments and integrations notes', 'url' => '/blog/payments-and-integrations'],
+            ],
+        ],
         [
             'name' => 'TraceSync AI',
             'type' => 'Observability platform',

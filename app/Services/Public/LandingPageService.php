@@ -233,12 +233,23 @@ class LandingPageService
                 'url' => $url,
                 'about' => $person,
                 'hasPart' => array_map(
-                    fn (array $project): array => [
-                        '@type' => 'CreativeWork',
-                        'name' => $project['name'],
-                        'description' => $project['problem'],
-                        ...($project['url'] ? ['url' => $project['url']] : []),
-                    ],
+                    function (array $project): array {
+                        $part = [
+                            '@type' => 'CreativeWork',
+                            'name' => $project['name'],
+                            'description' => $project['problem'],
+                        ];
+
+                        $url = $project['case_study_path'] ?? $project['url'] ?? null;
+
+                        if (is_string($url) && $url !== '') {
+                            $part['url'] = str_starts_with($url, '/')
+                                ? $this->seo->canonical($url)
+                                : $url;
+                        }
+
+                        return $part;
+                    },
                     $page['projects'],
                 ),
             ];

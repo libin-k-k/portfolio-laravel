@@ -90,6 +90,8 @@ class LandingPageTest extends TestCase
         $response = $this->get('/work');
 
         $response->assertOk();
+        $response->assertSee('PayFlow', false);
+        $response->assertSee('href="/work/payflow"', false);
         $response->assertSee('TraceSync AI', false);
         $response->assertSee('TalkNest', false);
         $response->assertSee('Financial services management software', false);
@@ -119,6 +121,7 @@ class LandingPageTest extends TestCase
             '/industries/crm-erp',
             '/mysql-saas-architecture',
             '/work',
+            '/work/payflow',
             '/faq',
             '/contact',
             '/freelance-developer-in-kanyakumari',

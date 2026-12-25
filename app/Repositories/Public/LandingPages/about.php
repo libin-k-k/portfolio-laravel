@@ -53,7 +53,7 @@ return [
             'paragraphs' => [
                 'My skills include PHP, Laravel, NestJS, React.js, Vue.js, JavaScript, HTML, CSS, Tailwind CSS, AWS, and Docker. NestJS and TypeScript come in when a product needs a separate service, Redis queues, or BullMQ jobs. TraceSync AI uses a Laravel control plane and a NestJS ingestion service.',
                 'Freelance work is open to different technology stacks. It includes websites, full stack web applications, backend systems, and Flutter mobile apps. A separate freelance team handles these projects, and the working flow is like an agency.',
-                'The systems I have worked on include multi-tenant SaaS, travel and DMC operations, cab booking, financial services workflows with Razorpay, and messaging SaaS in TalkNest. I also maintain the Laravel packages permission, modular, api-starter, and oneauth.',
+                'The systems I have worked on include multi-tenant SaaS, travel and DMC operations, cab booking, financial services workflows with Razorpay, messaging SaaS in TalkNest, and PayFlow, a personal payment gateway simulation with Laravel and Go. I also maintain the Laravel packages permission, modular, api-starter, and oneauth.',
                 'My current contract is with Safix, a remote engagement for an Italy-based product company, on a cab booking backend.',
             ],
             'items' => [],
@@ -73,6 +73,7 @@ return [
         ['label' => 'Full stack web development', 'url' => '/services/full-stack'],
         ['label' => 'Flutter mobile app development', 'url' => '/services/flutter'],
         ['label' => 'Laravel backend development', 'url' => '/services/laravel'],
+        ['label' => 'PayFlow payment gateway architecture', 'url' => '/work/payflow'],
         ['label' => 'Selected backend work', 'url' => '/work'],
         ['label' => 'Freelance developer in Kanyakumari', 'url' => '/freelance-developer-in-kanyakumari'],
         ['label' => 'Freelance developer in Thiruvananthapuram', 'url' => '/freelance-developer-in-thiruvananthapuram'],

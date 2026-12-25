@@ -5,6 +5,7 @@ namespace App\Services\Public;
 use App\Helpers\Public\SeoHelper;
 use App\Repositories\Public\ArchitectureRepository;
 use App\Repositories\Public\BlogRepository;
+use App\Repositories\Public\CaseStudyRepository;
 use App\Repositories\Public\LandingPageRepository;
 use App\Repositories\Public\TutorialRepository;
 
@@ -16,6 +17,7 @@ class SitemapService
         private TutorialRepository $tutorials,
         private ArchitectureRepository $architectures,
         private LandingPageRepository $landingPages,
+        private CaseStudyRepository $caseStudies,
     ) {}
 
     public function xml(): string
@@ -38,6 +40,13 @@ class SitemapService
             $urls[] = [
                 'loc' => $this->seo->canonical($architecture['path']),
                 'lastmod' => $architecture['updated_at'],
+            ];
+        }
+
+        foreach ($this->caseStudies->all() as $caseStudy) {
+            $urls[] = [
+                'loc' => $this->seo->canonical($caseStudy['path']),
+                'lastmod' => $caseStudy['updated_at'],
             ];
         }
 

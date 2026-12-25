@@ -27,6 +27,7 @@ class SitemapControllerTest extends TestCase
         $response->assertSee('https://www.libinkk.in/blog/crm-erp-admin-panels', false);
         $response->assertSee('https://www.libinkk.in/tutorials', false);
         $response->assertSee('https://www.libinkk.in/architecture', false);
+        $response->assertSee('https://www.libinkk.in/work/payflow', false);
         $response->assertSee('https://www.libinkk.in/architecture/mvc', false);
         $response->assertSee('https://www.libinkk.in/architecture/service-layer', false);
         $response->assertSee('https://www.libinkk.in/architecture/repository-pattern', false);

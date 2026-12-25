@@ -18,6 +18,8 @@ class ExampleTest extends TestCase
         $response->assertSee('Get in touch', false);
         $response->assertSee('4 years', false);
         $response->assertSee('Safix', false);
+        $response->assertSee('PayFlow', false);
+        $response->assertSee('href="/work/payflow"', false);
         $response->assertSee('TraceSync AI', false);
         $response->assertSee('TalkNest', false);
         $response->assertSee('libinkk/permission', false);
