@@ -90,6 +90,9 @@
                     <section id="architecture" class="tutorial-section" aria-labelledby="architecture-heading">
                         <h2 id="architecture-heading" class="blog-h2">{{ $caseStudy['architecture_heading'] }}</h2>
                         <p class="blog-copy">{{ $caseStudy['architecture_intro'] }}</p>
+                        <x-public::zoomable-diagram label="PayFlow system architecture diagram">
+                            <x-public::architecture-diagram :diagram="$caseStudy['architecture_diagram']" />
+                        </x-public::zoomable-diagram>
                         <div class="tutorial-features" data-animate="stagger">
                             @foreach ($caseStudy['architecture_reasons'] as $reason)
                                 <article class="tutorial-feature" data-animate-item>
@@ -107,6 +110,14 @@
                         </ul>
                     </section>
 
+                    <section id="diagram" class="tutorial-section" aria-labelledby="diagram-heading">
+                        <h2 id="diagram-heading" class="blog-h2">{{ $caseStudy['diagram_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['diagram_intro'] }}</p>
+                        <x-public::zoomable-diagram label="PayFlow service interaction diagram">
+                            <x-public::service-map :diagram="$caseStudy['service_map']" />
+                        </x-public::zoomable-diagram>
+                    </section>
+
                     <section id="plan" class="tutorial-section" aria-labelledby="plan-heading">
                         <h2 id="plan-heading" class="blog-h2">{{ $caseStudy['plan_heading'] }}</h2>
                         <p class="blog-copy">{{ $caseStudy['plan_intro'] }}</p>
@@ -120,10 +131,117 @@
                         </ol>
                     </section>
 
+                    <section id="schema" class="tutorial-section" aria-labelledby="schema-heading">
+                        <h2 id="schema-heading" class="blog-h2">{{ $caseStudy['schema_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['schema_intro'] }}</p>
+                        <x-public::zoomable-diagram label="PayFlow ER diagram">
+                            <x-public::er-diagram :diagram="$caseStudy['er_diagram']" />
+                        </x-public::zoomable-diagram>
+                        <h3 class="blog-h2 architecture-subhead">{{ $caseStudy['ledger_heading'] }}</h3>
+                        <p class="blog-copy">{{ $caseStudy['ledger_intro'] }}</p>
+                        <div class="schema-table-wrap">
+                            <table class="schema-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Account</th>
+                                        <th scope="col">Direction</th>
+                                        <th scope="col">Amount (paise)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($caseStudy['ledger_rows'] as $row)
+                                        <tr>
+                                            <td>{{ $row['account'] }}</td>
+                                            <td>{{ $row['direction'] }}</td>
+                                            <td>{{ $row['amount'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="api" class="tutorial-section" aria-labelledby="api-heading">
+                        <h2 id="api-heading" class="blog-h2">{{ $caseStudy['api_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['api_intro'] }}</p>
+                        <div class="case-study-stack">
+                            @foreach ($caseStudy['api_samples'] as $sample)
+                                <x-public::code-block :code="$sample['code']" :label="$sample['label']" :language="$sample['language']" />
+                            @endforeach
+                        </div>
+                        <ul class="blog-list">
+                            @foreach ($caseStudy['api_notes'] as $note)
+                                <li>{{ $note }}</li>
+                            @endforeach
+                        </ul>
+                    </section>
+
                     <section id="cycle" class="tutorial-section" aria-labelledby="cycle-heading">
                         <h2 id="cycle-heading" class="blog-h2">{{ $caseStudy['cycle_heading'] }}</h2>
                         <p class="blog-copy">{{ $caseStudy['cycle_intro'] }}</p>
                         <x-public::cycle-diagram :diagram="$caseStudy['diagram']" />
+                    </section>
+
+                    <section id="failures" class="tutorial-section" aria-labelledby="failures-heading">
+                        <h2 id="failures-heading" class="blog-h2">{{ $caseStudy['failures_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['failures_intro'] }}</p>
+                        <div class="case-study-stack">
+                            @foreach ($caseStudy['failure_flows'] as $flow)
+                                <x-public::sequence-flow :flow="$flow" />
+                            @endforeach
+                        </div>
+                    </section>
+
+                    <section id="security" class="tutorial-section" aria-labelledby="security-heading">
+                        <h2 id="security-heading" class="blog-h2">{{ $caseStudy['security_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['security_intro'] }}</p>
+                        <x-public::sequence-flow :flow="$caseStudy['security_flow']" />
+                        <ul class="blog-list">
+                            @foreach ($caseStudy['security_notes'] as $note)
+                                <li>{{ $note }}</li>
+                            @endforeach
+                        </ul>
+                    </section>
+
+                    <section id="testing" class="tutorial-section" aria-labelledby="testing-heading">
+                        <h2 id="testing-heading" class="blog-h2">{{ $caseStudy['testing_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['testing_intro'] }}</p>
+                        <div class="schema-table-wrap">
+                            <table class="schema-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Suite</th>
+                                        <th scope="col">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($caseStudy['testing_rows'] as $row)
+                                        <tr>
+                                            <td>{{ $row['suite'] }}</td>
+                                            <td>{{ $row['result'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul class="blog-list">
+                            @foreach ($caseStudy['testing_notes'] as $note)
+                                <li>{{ $note }}</li>
+                            @endforeach
+                        </ul>
+                        <p class="tutorial-github">
+                            <a href="{{ $caseStudy['testing_ci_url'] }}" rel="noopener noreferrer" target="_blank">Open PayFlow CI run 27 on GitHub</a>
+                        </p>
+                    </section>
+
+                    <section id="performance" class="tutorial-section" aria-labelledby="performance-heading">
+                        <h2 id="performance-heading" class="blog-h2">{{ $caseStudy['performance_heading'] }}</h2>
+                        <p class="blog-copy">{{ $caseStudy['performance_intro'] }}</p>
+                        <ul class="blog-list">
+                            @foreach ($caseStudy['performance_notes'] as $note)
+                                <li>{{ $note }}</li>
+                            @endforeach
+                        </ul>
                     </section>
 
                     <section id="work" class="tutorial-section" aria-labelledby="work-heading">

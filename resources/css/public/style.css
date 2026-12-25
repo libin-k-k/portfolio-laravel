@@ -2294,6 +2294,217 @@ a.project-name:focus-visible {
     white-space: nowrap;
 }
 
+.zoom-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface);
+}
+
+.zoom-diagram-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.zoom-diagram-label {
+    margin: 0;
+    color: var(--color-diagram-label);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.zoom-diagram-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.zoom-diagram-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-card);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.zoom-diagram-button:hover,
+.zoom-diagram-button:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.zoom-diagram-button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+.zoom-diagram-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.zoom-diagram-canvas {
+    min-width: 100%;
+}
+
+.diagram-zoom-75 {
+    width: 75%;
+}
+
+.diagram-zoom-100 {
+    width: 100%;
+}
+
+.diagram-zoom-125 {
+    width: 125%;
+}
+
+.diagram-zoom-150 {
+    width: 150%;
+}
+
+.diagram-zoom-175 {
+    width: 175%;
+}
+
+.service-map,
+.er-diagram,
+.sequence-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    min-width: 0;
+}
+
+.service-map-band,
+.sequence-flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.service-map-nodes,
+.er-diagram-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.service-map-calls,
+.er-entity-fields,
+.sequence-flow-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-map-calls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.service-map-calls li,
+.sequence-flow-step,
+.er-entity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--color-diagram-node-border);
+    border-radius: 1rem;
+    background: var(--color-diagram-node-bg);
+}
+
+.er-entity-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.schema-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.schema-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.schema-table th,
+.schema-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.schema-table th {
+    color: var(--color-heading);
+    font-size: 0.875rem;
+}
+
+.schema-table td {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.case-study-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.architecture-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    min-width: 0;
+}
+
+.architecture-diagram-layer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--color-diagram-node-border);
+    border-radius: 1rem;
+    background: var(--color-diagram-node-bg);
+}
+
+.architecture-diagram-layer-core {
+    border-color: var(--color-diagram-node-active-border);
+}
+
+.architecture-diagram-nodes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
 ::selection {
     background: var(--color-selection-bg);
     color: var(--color-selection-text);

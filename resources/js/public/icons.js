@@ -8,7 +8,10 @@ import {
     Mail,
     Menu,
     Phone,
+    RotateCcw,
     X,
+    ZoomIn,
+    ZoomOut,
     createIcons,
 } from 'lucide';
 
@@ -24,7 +27,10 @@ export function initIcons() {
             Mail,
             Menu,
             Phone,
+            RotateCcw,
             X,
+            ZoomIn,
+            ZoomOut,
         },
     });
 }

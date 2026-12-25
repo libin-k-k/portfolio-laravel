@@ -3,6 +3,19 @@ export function registerUi(alpine) {
         open: false,
     }));
 
+    alpine.data('diagramZoom', () => ({
+        level: 100,
+        zoomIn() {
+            this.level = Math.min(175, this.level + 25);
+        },
+        zoomOut() {
+            this.level = Math.max(75, this.level - 25);
+        },
+        reset() {
+            this.level = 100;
+        },
+    }));
+
     alpine.data('tutorialToc', () => ({
         open: false,
         activeId: '',
